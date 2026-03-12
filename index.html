@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planalyte — Brand Customizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;700;900&family=Nunito:wght@100;300;400;500;700;900&family=Source+Sans+3:wght@100;300;400;500;700;900&family=DM+Sans:wght@100;300;400;500;700;900&family=Hanken+Grotesk:wght@100;300;400;500;700;900&family=Cinzel:wght@400;500;700;900&family=Space+Grotesk:wght@300;400;500;700&family=Bebas+Neue&family=Josefin+Sans:wght@100;300;400;500;700&family=Pacifico&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Barlow:wght@100;300;400;500;700;900&family=Playfair+Display:wght@400;500;700;900&family=Outfit:wght@100;300;400;500;700;900&family=Syne:wght@400;500;700;800&family=Oxanium:wght@200;300;400;500;700;800&family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@100;300;400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Chakra+Petch:wght@300;400;500;600;700&family=Instrument+Serif&family=Manrope:wght@200;300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --panel:#0c0c0f;
+  --panel2:#16161a;
+  --border:#252530;
+  --text:#eeeef5;
+  --muted:#7a7a88;
+  --accent:#00e5cc;
+}
+body{background:#080810;color:var(--text);font-family:'Manrope',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:.9rem 1.8rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--panel)}
+.brand-mark{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-family:'Manrope',sans-serif}
+header h1{font-size:13px;font-weight:400;color:var(--muted);font-family:'Manrope',sans-serif}
+.workspace{flex:1;display:grid;grid-template-columns:290px 1fr;min-height:0}
+.sidebar{background:var(--panel);border-right:1px solid var(--border);overflow-y:auto;padding:1.2rem;display:flex;flex-direction:column;gap:1.3rem}
+.sec-label{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.55rem;display:flex;align-items:center;gap:8px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.ctrl-label{font-size:11px;color:var(--muted);margin-bottom:4px}
+.color-row{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.swatch{width:30px;height:30px;border-radius:6px;border:2px solid var(--border);cursor:pointer;padding:2px;background:transparent;transition:border-color .15s}
+.swatch:hover{border-color:var(--accent)}
+.hex-tag{font-size:10px;color:var(--muted);font-family:monospace;background:var(--panel2);border:1px solid var(--border);border-radius:5px;padding:3px 7px;min-width:66px;text-align:center;letter-spacing:.05em}
+.color-section-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#444;margin:5px 0 4px;width:100%}
+.dot-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:2px}
+.dot{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2.5px solid transparent;transition:transform .15s,border-color .15s;flex-shrink:0}
+.dot:hover{transform:scale(1.2)}
+.dot.active{border-color:#fff;transform:scale(1.2)}
+.logo-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:3px}
+.logo-opt{border:2px solid var(--border);border-radius:9px;padding:12px 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:var(--panel2);transition:border-color .15s,background .15s;min-height:66px}
+.logo-opt:hover{border-color:var(--muted)}
+.logo-opt.active{border-color:var(--accent);background:rgba(0,229,204,.06)}
+.logo-opt svg{width:auto;height:40px;max-width:100%}
+.pill-toggle{display:flex;gap:3px;background:var(--panel2);border-radius:7px;padding:3px}
+.pill-opt{padding:4px 11px;border-radius:5px;font-size:11px;cursor:pointer;color:var(--muted);transition:background .15s,color .15s;border:none;background:transparent;font-family:'Manrope',sans-serif}
+.pill-opt.active{background:var(--accent);color:#000;font-weight:700}
+.bg-toggle{display:flex;gap:7px}
+.bg-btn{flex:1;padding:7px;border-radius:7px;border:2px solid var(--border);cursor:pointer;font-size:11px;font-family:'Manrope',sans-serif;font-weight:600;transition:border-color .15s;text-align:center}
+.bg-btn.black{background:#0a0a0d;color:#fff}
+.bg-btn.white{background:#fff;color:#111}
+.bg-btn.gray-light{background:#e8e8e8;color:#111}
+.bg-btn.gray-dark{background:#2a2a2a;color:#fff}
+.bg-btn.active{border-color:var(--accent)}
+.layout-toggle{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.layout-btn{border:2px solid var(--border);border-radius:8px;padding:9px 6px;cursor:pointer;background:var(--panel2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:border-color .15s}
+.layout-btn.active{border-color:var(--accent)}
+.layout-btn span{font-size:9px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-family:'Manrope',sans-serif}
+.layout-btn.active span{color:var(--accent)}
+.font-list{display:flex;flex-direction:column;gap:2px;max-height:200px;overflow-y:auto;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:4px}
+.font-item{padding:7px 10px;border-radius:6px;cursor:pointer;font-size:12px;transition:background .1s;display:flex;justify-content:space-between;align-items:baseline;border:none;background:transparent;color:var(--text);width:100%;text-align:left;font-family:inherit}
+.font-item:hover{background:rgba(0,229,204,.08)}
+.font-item.active{background:rgba(0,229,204,.13);color:var(--accent)}
+.font-item .font-tag{font-size:8px;color:#444;letter-spacing:.05em;background:#1e1e24;padding:2px 5px;border-radius:3px}
+.font-item.active .font-tag{color:rgba(0,229,204,.5);background:rgba(0,229,204,.08)}
+.font-search{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:7px;color:var(--text);padding:6px 10px;font-size:12px;outline:none;font-family:'Manrope',sans-serif;transition:border-color .15s;margin-bottom:5px}
+.font-search:focus{border-color:var(--accent)}
+.slider-row{display:flex;align-items:center;gap:8px}
+input[type=range]{flex:1;-webkit-appearance:none;height:3px;border-radius:4px;background:var(--border);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);cursor:pointer}
+.range-val{font-size:10px;color:var(--muted);min-width:30px;text-align:right;font-family:monospace}
+/* PREVIEW AREA */
+.preview-area{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:2.5rem;background:#0a0a10;gap:1.5rem}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(#1e1e28 1px,transparent 1px),linear-gradient(90deg,#1e1e28 1px,transparent 1px);background-size:36px 36px;opacity:.3;pointer-events:none}
+/* The card that gets captured */
+.preview-card{position:relative;z-index:1;border-radius:18px;overflow:hidden;box-shadow:0 28px 90px rgba(0,0,0,.75);width:100%;max-width:520px;transition:background .3s}
+.layout-side{display:flex;align-items:center;min-height:220px;padding:2rem 2rem;gap:1.4rem}
+.layout-side .logo-pane{display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.layout-side .text-pane{display:flex;flex-direction:column;justify-content:center;border-left:1px solid rgba(128,128,128,.2);padding-left:1.4rem}
+.layout-stack{display:flex;flex-direction:column;align-items:center;min-height:220px;padding:2rem 2rem 2rem;gap:0.9rem}
+.layout-stack .logo-pane{display:flex;align-items:center;justify-content:center}
+.layout-stack .text-pane{display:flex;flex-direction:column;align-items:center}
+.logo-svg-wrap svg{display:block;transition:all .25s}
+.wordmark{font-weight:700;transition:color .25s,font-family .25s,font-size .25s;line-height:1.05;margin:0}
+/* Info strip below card */
+.info-strip{position:relative;z-index:1;width:100%;max-width:520px;display:flex;gap:0;border-radius:12px;overflow:hidden;background:#111118;border:1px solid var(--border)}
+.info-item{flex:1;padding:10px 14px;display:flex;flex-direction:column;gap:3px}
+.info-item+.info-item{border-left:1px solid var(--border)}
+.info-label{font-size:8px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.info-value{font-size:13px;font-weight:600;color:var(--text);font-family:monospace;letter-spacing:.03em}
+.info-value.font-name{font-family:'Manrope',sans-serif;font-size:11px;letter-spacing:0}
+.info-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle;flex-shrink:0}
+/* Save button */
+.save-btn{position:relative;z-index:1;background:var(--accent);color:#000;border:none;border-radius:10px;padding:11px 28px;font-size:13px;font-family:'Manrope',sans-serif;font-weight:700;cursor:pointer;letter-spacing:.04em;transition:opacity .15s,transform .1s;display:flex;align-items:center;gap:8px}
+.save-btn:hover{opacity:.85}
+.save-btn:active{transform:scale(.97)}
+.save-btn svg{width:15px;height:15px;flex-shrink:0}
+/* Capture wrapper - includes card + info strip */
+#captureWrap{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:520px;gap:0;border-radius:18px;overflow:hidden;box-shadow:0 28px 90px rgba(0,0,0,.75)}
+#captureWrap .preview-card{border-radius:0;box-shadow:none}
+#captureWrap .info-strip{border-radius:0;border-top:none}
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(14px);background:var(--accent);color:#000;border-radius:7px;padding:8px 18px;font-size:11px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;z-index:999;font-family:'Manrope',sans-serif}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sidebar::-webkit-scrollbar{width:3px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.font-list::-webkit-scrollbar{width:3px}
+.font-list::-webkit-scrollbar-thumb{background:var(--border)}
+@media(max-width:680px){.workspace{grid-template-columns:1fr}.sidebar{max-height:52vh}}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand-mark">Planalyte</span>
+  <h1>Brand Customizer</h1>
+</header>
+<div class="workspace">
+  <aside class="sidebar">
+
+    <div>
+      <p class="sec-label">Logo</p>
+      <div class="logo-options">
+        <div class="logo-opt active" id="logoOpt1" onclick="selectLogo(1)"><div id="thumb1"></div></div>
+        <div class="logo-opt" id="logoOpt2" onclick="selectLogo(2)"><div id="thumb2"></div></div>
+      </div>
+    </div>
+
+    <div>
+      <p class="sec-label">Layout</p>
+      <div class="layout-toggle">
+        <div class="layout-btn active" id="layoutSide" onclick="setLayout('side')">
+          <svg width="40" height="26" viewBox="0 0 40 26" fill="none"><rect x="1" y="1" width="16" height="24" rx="3" stroke="currentColor" stroke-width="1.5"/><rect x="23" y="1" width="16" height="24" rx="3" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>Side by side</span>
+        </div>
+        <div class="layout-btn" id="layoutStack" onclick="setLayout('stack')">
+          <svg width="26" height="32" viewBox="0 0 26 32" fill="none"><rect x="1" y="1" width="24" height="13" rx="3" stroke="currentColor" stroke-width="1.5"/><rect x="1" y="18" width="24" height="13" rx="3" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>Logo on top</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="sec-label">Background</p>
+      <div class="bg-toggle" style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+        <div class="bg-btn black active" id="bgBlack" onclick="setBg('black','#0a0a0d')">Black</div>
+        <div class="bg-btn white" id="bgWhite" onclick="setBg('white','#ffffff')">White</div>
+        <div class="bg-btn gray-light" id="bgGrayLight" onclick="setBg('gray-light','#e8e8e8')">Light Gray</div>
+        <div class="bg-btn gray-dark" id="bgGrayDark" onclick="setBg('gray-dark','#2a2a2a')">Dark Gray</div>
+      </div>
+    </div>
+
+    <div>
+      <p class="sec-label">Logo color</p>
+      <div class="color-row">
+        <input type="color" class="swatch" id="logoColor" value="#00e5cc" oninput="syncHex('logoColor','logoColorHex');applyLogoColor()">
+        <span class="hex-tag" id="logoColorHex">#00e5cc</span>
+      </div>
+      <div class="color-section-label">— Aqua</div>
+      <div class="dot-row" id="logoDotsAqua"></div>
+      <div class="color-section-label">— Blue</div>
+      <div class="dot-row" id="logoDotsBlue"></div>
+    </div>
+
+    <div>
+      <p class="sec-label">Logo weight &amp; size</p>
+      <div class="ctrl-label">Weight — Thin → Bold</div>
+      <div class="slider-row" style="margin-bottom:8px">
+        <input type="range" id="logoWeight" min="50" max="900" step="50" value="400" oninput="update()">
+        <span class="range-val" id="logoWeightVal">400</span>
+      </div>
+      <div class="ctrl-label">Size</div>
+      <div class="slider-row">
+        <input type="range" id="logoSize" min="40" max="180" value="80" oninput="update()">
+        <span class="range-val" id="logoSizeVal">80px</span>
+      </div>
+    </div>
+
+    <div>
+      <p class="sec-label">Wordmark</p>
+      <div class="ctrl-label" style="margin-bottom:4px">Case</div>
+      <div class="pill-toggle" style="margin-bottom:10px">
+        <button class="pill-opt active" onclick="setCase('upper',this)">ALL CAPS</button>
+        <button class="pill-opt" onclick="setCase('normal',this)">Normal</button>
+      </div>
+      <div class="ctrl-label">Font</div>
+      <input type="text" class="font-search" id="fontSearch" placeholder="Search fonts…" oninput="filterFonts()">
+      <div class="font-list" id="fontList"></div>
+      <div style="margin-top:8px">
+        <div class="ctrl-label">Size</div>
+        <div class="slider-row">
+          <input type="range" id="wordSize" min="14" max="54" value="30" oninput="update()">
+          <span class="range-val" id="wordSizeVal">30px</span>
+        </div>
+      </div>
+      <div style="margin-top:6px">
+        <div class="ctrl-label">Color</div>
+        <div class="color-row">
+          <input type="color" class="swatch" id="wordColor" value="#00e5cc" oninput="syncHex('wordColor','wordColorHex');update()">
+          <span class="hex-tag" id="wordColorHex">#00e5cc</span>
+        </div>
+        <div class="color-section-label">— Aqua</div>
+        <div class="dot-row" id="wordDotsAqua"></div>
+        <div class="color-section-label">— Blue</div>
+        <div class="dot-row" id="wordDotsBlue"></div>
+      </div>
+    </div>
+
+  </aside>
+
+  <div class="preview-area">
+    <div class="grid-bg"></div>
+
+    <div id="captureWrap">
+      <div class="preview-card" id="previewCard">
+        <div id="previewInner" class="layout-side">
+          <div class="logo-pane">
+            <div class="logo-svg-wrap" id="logoWrap"></div>
+          </div>
+          <div class="text-pane">
+            <div class="wordmark" id="previewWord">PLANALYTE</div>
+          </div>
+        </div>
+      </div>
+      <div class="info-strip" id="infoStrip">
+        <div class="info-item">
+          <span class="info-label">Logo color</span>
+          <span class="info-value" id="infoLogoHex"><span class="info-dot" id="infoLogoDot"></span>#00e5cc</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Text color</span>
+          <span class="info-value" id="infoWordHex"><span class="info-dot" id="infoWordDot"></span>#00e5cc</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Font</span>
+          <span class="info-value font-name" id="infoFont">Satoshi</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="save-btn" onclick="saveImage()">
+      <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 10.5L3 6h3V1h3v5h3L7.5 10.5Z" fill="currentColor"/><path d="M1 12h13v2H1v-2Z" fill="currentColor"/></svg>
+      Save as image
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SVG1 = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg id=\"Layer_2\" data-name=\"Layer 2\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1769.11439925081504 2330.792807385859305\">\n  <g id=\"Concepts\">\n    <g>\n      <path d=\"M348.487148467639599,2330.792807385859305c-35.355740313732895,0-69.041193264773028-20.567266944910443-84.08508416101995-55.042589085689542-4.640495480613936-10.633517429820131-10.691047933364644-23.777334730340954-17.696785828266002-38.996503386410041-39.898075771758158-86.670487082070395-106.674872894025611-231.730182035900725-132.462865145194883-387.610536446640253-15.094817703860826-91.244945603360975-14.083221028660773-175.331260961929729,3.006920190224264-249.923252402530125,12.055326742172838-52.616682210469662,32.038558341736461-100.881416874441129,59.710170912328067-144.381864740829769-43.945134034855982-36.677151062509438-82.857244425797035-84.746908805909698-113.013973280905702-140.792140402820223-55.841636293504052-103.780663242849187-76.051296314612955-224.076162669120095-56.90527904681494-338.727740614210234,14.936888636731965-89.448740309750065,52.663020009037609-173.202632330699998,112.130533077614018-248.934936553670013,64.24959626706368-81.8227027054063,153.166683090735205-152.778072374170733,264.280918557061341-210.89563329629982,249.157559455529736-130.320469486864567,609.18602497133088-196.608145401935872,1070.083707313159721-197.021771814105705.027981762419586-.000055963526393.057082795339738-.000055963526393.084840703670125-.000055963526393,50.601547607639077,0,91.642958192100195,40.996751691626741,91.688400574279513,91.608148879639884.045218528081023,50.639267023389948-40.968881856249936,91.727351187571912-91.608036952598923,91.77312935090049-431.055020788171532.387155664916463-762.543319827700543,59.647827545644759-985.256770666710509,176.136688011572005-161.87886078538213,84.669679141609777-258.883908147518014,197.931123129409571-280.527017894150049,327.539400799019859-12.483671561380106,74.757419620069413.840012508007931,153.466647583939448,37.516715862313504,221.62999699789907,20.633975466526863,38.34777420635146,48.034724576842564,71.125386857271224,76.852022428176497,93.114575041570788,110.667534610969597-96.517493133629614,221.072264509240085-176.446502085150314,328.858237225649646-238.029100611929607,113.585360869630676-64.895527270880848,225.026199466990874-109.935531705920766,331.226389743231266-133.868333108290244,98.870983207698373-22.280646221730422,192.194414124009199-26.204025094910321,277.379405402449265-11.661007746080031,80.324447218110436,13.713414056449437,152.779975134018969,44.422055193639608,209.533928809640202,88.805495555119705,62.112349253009597,48.573093685909953,104.194233691488989,111.423937612849841,121.696490307380373,181.757776374629429,8.916780341500271,35.831766056111519,11.070480631849932,72.421390165751291,6.400436410109251,108.75268664468058-4.738767430249936,36.871456420780305-16.408953194400965,72.620508387170048-34.685073431919591,106.253691406000144-16.372912684400944,30.13120948777032-37.943045994630666,58.271908323660682-64.111142506581018,83.641293408949423-26.156679952890045,25.357968526221157-57.04272546384891,48.050058582650308-91.800551478079797,67.446568587680304-71.214704642919969,39.740370558731229-158.518474972199328,65.855413649129332-259.486971091298983,77.619170426829442-107.081280011499985,12.476284376100011-229.347255147760734,8.666511458370223-363.404185334800786-11.323211910079408-129.179373215160012-19.262645253589653-270.503614812249907-53.76684457319061-420.839438961941596-102.713438823950128-52.027498220834786,69.632280014249773-67.692136534724341,162.555012092630932-47.888212068782195,282.26345414321986,21.760745075868726,131.538907349910005,82.079351430373208,262.569442040081412,118.118854090734203,340.85793622411984,7.416845948449918,16.111674950399902,13.82187136759967,30.025774206960705,19.194481680309764,42.337301965901133,20.252863862299819,46.41278969961968-.954066171650084,100.45609408556993-47.366855871269763,120.709069874908892-11.937691412937056,5.209084893100226-24.381964652822717,7.675733214420688-36.624209567996331,7.675733214420688ZM500.728082930295386,1393.502933503858912c237.20016888184,68.111639117010782,444.310205503149518,94.096175267450235,605.34614367722952,75.334067780129772,137.468354734881359-16.016313104049914,237.881244979271287-64.899108936479024,275.492315344490635-134.114348763539965,30.429607002281045-55.999117652429049,13.090763878959478-119.129107641329028-45.250315361428875-164.753930911059797-74.370375882190274-58.159869346909545-195.974414446520314-73.725004513619751-333.631254333111428-42.703303418419637-154.352326328219533,34.783681162710309-325.844937193589431,126.011837708619169-501.956889327179852,266.237515312889627Z\"/>\n      <path d=\"M1320.373561485246682,820.312871570559764c-23.465729823970833,0-46.931459647941665-8.951925435110752-64.835310518150436-26.855776305320433-35.807254032230048-35.807365959280105-35.807254032230048-93.862471587680375,0-129.670061401053317l254.235801627519322-254.235577773423756-253.025646366149886-253.025814256728154c-35.807477886330162-35.807365959276467-35.807477886330162-93.862807368822359,0-129.670117364574253,35.807701740419361-35.807365959277377,93.86247158767037-35.807365959277377,129.670173328100645,0l382.695819694248712,382.695931621302407-383.905527247419741,383.905639174477074c-17.903850870219685,17.903850870209681-41.369580694190518,26.855776305320433-64.835310518148617,26.855776305320433Z\"/>\n    </g>\n  </g>\n</svg>";
+const SVG2 = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg id=\"Layer_2\" data-name=\"Layer 2\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1451.119915269408011 1319.676228248917141\">\n  <g id=\"Concepts\">\n    <path d=\"M104.146657651180249,1293.548658533312846l-3.963134765619543-4.700683593760004-.979980468760914-1.174316406239996c-3.737406107329662-4.808443546839953-9.510658430559488-12.532223588599663-13.143946416819745-17.372366110629628-1.578223375269772-2.34856056964054-4.74106654193929-6.838677678790191-6.314016075019936-9.172626794520511-3.498331669619802-5.21393678459026-8.367346775289661-12.900894646400047-11.643333291759518-18.243196158309729-3.908951438330405-7.018297228790289-9.140899250000075-15.444905383739751-12.691837961780038-22.588886094110421-7.139297050420282-13.456865856619515-15.166507074630317-30.641959651069556-20.908997717900093-44.759218289399541-3.894393655090425-9.611964444789919-8.026282693450412-21.152692516479874-11.327822344320339-31.001465188270231-9.59738269879017-29.666002776400092-16.430459045190219-60.526676720999603-20.071434909419622-91.464348787209929-5.196073475170124-42.1179879484298-3.372899312390473-84.524256209399937,1.835865701759758-126.483349540540075,12.810120594800537-115.264084684769841,53.385845327540665-218.010884355860071,114.77325430971996-316.537756618719868,21.255287682969538-34.798457532870088,44.403063251719686-69.223443802239672,68.143101201560057-102.384163400930447,17.24870171062048-24.016396871129473,35.122749724750065-48.333984686099939,53.742997154879959-71.332971118479691,127.733192091869569-159.796278012219773,307.573716604480069-283.123955473989554,514.198935337430157-308.356622288880317,203.474470378970182-25.688512086539959,418.847080305569762,45.462745705810448,562.606065031292928,191.521775139310193,27.052642374407696,27.663917344259971,51.992256803635428,58.279407335329779,71.715213982392015,91.943761852729949,37.301550933166254,64.669456593650466,64.659982489874892,138.275852490390207,60.603502572929756,214.195258142870443-4.532296014708663,95.909614555279404-63.267706837871629,173.382639615419976-144.80347274232463,219.768581093840112-150.410662831150148,85.440434901579465-354.578890484070143,86.264753826759261-517.191918571920723,36.387542754900096-254.447456791329387-78.572222599710585-454.797032712409418-291.12876179488012-571.560750381879188-524.603838422770423-28.749641142399923-57.522136738370136-53.703031532920249-117.266959698619758-75.057295120210256-177.604029745300068-10.176186473019698-29.857386778369801-15.165608010520373-62.950096951160049-12.700638901060302-94.991200655199464.228257437909633-2.427861347180624.615470790140535-6.26998807173004.874166044840422-8.694805637640457l.3115232538903-2.203124913959982.625488281229991-4.401367187530013c.883144670518959-6.256576100229722,2.298412742449727-11.968032329509697,3.965436048640186-18.045130397869798C145.969084041879796,7.89607380569305,197.265658563620491-13.658697786837365,235.659426915250151,9.339947134883005c13.129046170030051,7.625075263139479,24.937488163689522,17.470047574599448,35.740183129129946,28.050497076639658,19.787453514019944,19.255828263780131,36.564271990840098,42.796242348330452,48.995356464710312,66.406765291169904,34.50802677801039,68.101727437000591,72.781217369360093,134.129233009470227,114.154583014639684,197.749437811699863,70.778573564540238,107.84798556036003,149.462914336520043,212.025453837160057,245.248307526990175,298.73115631131077,107.415633019570123,96.097721274220021,234.530301427189443,187.056767583099827,378.666986256859673,214.657845072340024,72.702339004460555,13.542486331329201,150.952207280080074,9.252313019969733,217.7462997176508-24.038296617560263,47.342999876798785-23.286767950359717,88.347789813828058-64.223670779039821,100.674411357852478-116.242048758150304,12.582160982562527-50.538500349070091-3.897562513137927-103.111476826079524-32.248526185870105-145.61383540288989-12.146112451870067-18.454938617290281-26.335357609187668-35.66599400494033-41.619929778573351-51.703283449600349-2.719784390469613-2.943440079119682-5.988819365499694-6.013212472599662-8.88305480965937-8.753898734919858-31.285987534690321-28.881308890860055-68.186014722610707-51.997948152149547-105.760392542970294-72.349207533609842-82.294842189980045-43.425865399070062-171.720298943209855-75.585768361240298-264.798991665369613-83.318736380389964-217.518860666990804-19.383997069199722-399.700249997380524,94.054534601120395-522.829914034529793,267.804426272180535-32.171483616570185,44.961792592259371-59.888637974160702,93.282490203369889-83.019030072809983,143.476359800529281-50.002411926290733,110.030836313299915-81.875420968370236,227.208803867310053-113.255361179501051,343.577767329740709-20.115387507799824,77.848015325859706-36.725300675569088,156.59718764570971-50.301971257369587,235.852864379649873-2.230418753169943,14.952178205059681-22.501443021389605,22.412924594839751-33.763398833310021,9.205141178939812-.00002559099994.000425720620115-16.258326371719704-19.284242249020281-16.258326371719704-19.284242249020281l-.000000000220098.000000000370164Z\"/>\n  </g>\n</svg>";
+
+const AQUA = ["#00e5cc","#00d4bb","#1affea","#00f0d8","#40e0d0","#00c2a8","#26ffe0","#00b8d4","#17e8d4","#0ff0e0"];
+const BLUE = ["#0088ff","#0066cc","#1a73e8","#3b82f6","#60a5fa","#00aaff","#2563eb","#0ea5e9","#38bdf8","#7dd3fc"];
+
+const FONTS = [
+  {name:"Geist",        display:"Geist",             family:"'Inter',sans-serif",      tag:"sans"},
+  {name:"Clash Grotesk",display:"Clash Grotesk",      family:"'Clash Grotesk',sans-serif",tag:"sans"},
+  {name:"Satoshi",      display:"Satoshi",            family:"'Satoshi','DM Sans',sans-serif",tag:"sans"},
+  {name:"Instrument Serif",display:"Instrument Serif",family:"'Instrument Serif',serif",tag:"serif"},
+  {name:"Manrope",      display:"Manrope",            family:"'Manrope',sans-serif",    tag:"sans"},
+  {name:"GT America",   display:"GT America",         family:"'Inter',sans-serif",      tag:"sans"},
+  {name:"Fixel",        display:"Fixel",              family:"'Nunito',sans-serif",      tag:"sans"},
+  {name:"Open Sauce",   display:"Open Sauce",         family:"'Source Sans 3',sans-serif",tag:"sans"},
+  {name:"Untitled Sans",display:"Untitled Sans",      family:"'DM Sans',sans-serif",    tag:"sans"},
+  {name:"Basis Grotesque",display:"Basis Grotesque",  family:"'Hanken Grotesk',sans-serif",tag:"sans"},
+  {name:"Asgard",       display:"Asgard",             family:"'Cinzel',serif",          tag:"serif"},
+  {name:"Monument Grotesk",display:"Monument Grotesk",family:"'Space Grotesk',sans-serif",tag:"sans"},
+  {name:"Hanson Bold",  display:"Hanson Bold",        family:"'Bebas Neue',sans-serif", tag:"display"},
+  {name:"Bulgatti",     display:"Bulgatti",           family:"'Josefin Sans',sans-serif",tag:"sans"},
+  {name:"Caribbean",    display:"Caribbean",          family:"'Pacifico',cursive",       tag:"script"},
+  {name:"Canela",       display:"Canela",             family:"'Cormorant Garamond',serif",tag:"serif"},
+  {name:"Favorit",      display:"Favorit",            family:"'Barlow',sans-serif",      tag:"sans"},
+  {name:"GT Alpina",    display:"GT Alpina",          family:"'Playfair Display',serif", tag:"serif"},
+  {name:"Söhne",        display:"Söhne",              family:"'Outfit',sans-serif",      tag:"sans"},
+  {name:"Syne",         display:"Syne",               family:"'Syne',sans-serif",        tag:"tech"},
+  {name:"Oxanium",      display:"Oxanium",            family:"'Oxanium',sans-serif",     tag:"tech"},
+  {name:"Orbitron",     display:"Orbitron",           family:"'Orbitron',sans-serif",    tag:"tech"},
+  {name:"Exo 2",        display:"Exo 2",              family:"'Exo 2',sans-serif",       tag:"tech"},
+  {name:"Rajdhani",     display:"Rajdhani",           family:"'Rajdhani',sans-serif",    tag:"tech"},
+  {name:"Chakra Petch", display:"Chakra Petch",       family:"'Chakra Petch',sans-serif",tag:"tech"},
+];
+
+let currentLogo=1, wordCase='upper', currentLayout='side';
+let currentBgKey='black', currentBgColor='#0a0a0d';
+let selectedFontIdx=0;
+
+function init(){
+  document.getElementById('thumb1').innerHTML = scaleSVG(SVG1,38);
+  document.getElementById('thumb2').innerHTML = scaleSVG(SVG2,38);
+  tintEl('thumb1','#00e5cc'); tintEl('thumb2','#444');
+  buildDots('logoDotsAqua',AQUA,'logoColor','logoColorHex',()=>applyLogoColor());
+  buildDots('logoDotsBlue',BLUE,'logoColor','logoColorHex',()=>applyLogoColor());
+  buildDots('wordDotsAqua',AQUA,'wordColor','wordColorHex',()=>update());
+  buildDots('wordDotsBlue',BLUE,'wordColor','wordColorHex',()=>update());
+  buildFontList();
+  applyLogoColor();
+  update();
+}
+
+function scaleSVG(raw,h){
+  return raw.replace('<svg ','<svg style="height:'+h+'px;width:auto;max-width:100%" ');
+}
+function tintEl(id,color){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.querySelectorAll('path,rect,circle,polygon,ellipse').forEach(p=>p.style.fill=color);
+}
+
+function buildDots(containerId,colors,inputId,hexId,cb){
+  const wrap=document.getElementById(containerId);
+  wrap.innerHTML='';
+  colors.forEach(c=>{
+    const d=document.createElement('div');
+    d.className='dot'; d.style.background=c; d.title=c;
+    d.onmousedown=(e)=>{
+      e.preventDefault();
+      document.getElementById(inputId).value=c;
+      document.getElementById(hexId).textContent=c;
+      ['logoDotsAqua','logoDotsBlue','wordDotsAqua','wordDotsBlue'].forEach(rid=>{
+        document.getElementById(rid)?.querySelectorAll('.dot').forEach(x=>x.classList.remove('active'));
+      });
+      d.classList.add('active');
+      if(cb)cb();
+    };
+    wrap.appendChild(d);
+  });
+}
+
+function buildFontList(filter){
+  const list=document.getElementById('fontList');
+  list.innerHTML='';
+  const f=(filter||'').toLowerCase();
+  FONTS.forEach((font,i)=>{
+    if(f&&!font.display.toLowerCase().includes(f))return;
+    const item=document.createElement('button');
+    item.className='font-item'+(i===selectedFontIdx?' active':'');
+    const nm=document.createElement('span');
+    nm.textContent=font.display;
+    nm.style.fontFamily=font.family;
+    item.appendChild(nm);
+    const tag=document.createElement('span');
+    tag.className='font-tag'; tag.textContent=font.tag;
+    item.appendChild(tag);
+    item.onclick=()=>{selectedFontIdx=i;buildFontList(document.getElementById('fontSearch').value);update();};
+    list.appendChild(item);
+  });
+}
+
+function filterFonts(){buildFontList(document.getElementById('fontSearch').value);}
+
+function syncHex(a,b){document.getElementById(b).textContent=document.getElementById(a).value;}
+
+function selectLogo(n){
+  currentLogo=n;
+  document.getElementById('logoOpt1').classList.toggle('active',n===1);
+  document.getElementById('logoOpt2').classList.toggle('active',n===2);
+  const c=document.getElementById('logoColor').value;
+  tintEl('thumb1',n===1?c:'#444');
+  tintEl('thumb2',n===2?c:'#444');
+  applyLogoColor();
+}
+
+function applyLogoColor(){
+  const color=document.getElementById('logoColor').value;
+  document.getElementById('logoColorHex').textContent=color;
+  const size=parseInt(document.getElementById('logoSize').value)||80;
+  const raw=currentLogo===1?SVG1:SVG2;
+  const wrap=document.getElementById('logoWrap');
+  wrap.innerHTML=raw.replace('<svg ','<svg style="height:'+size+'px;width:auto;max-width:200px" ');
+  wrap.querySelectorAll('path,rect,circle,polygon,ellipse').forEach(p=>p.style.fill=color);
+  const c=document.getElementById('logoColor').value;
+  tintEl('thumb1',currentLogo===1?c:'#444');
+  tintEl('thumb2',currentLogo===2?c:'#444');
+  update();
+}
+
+function setCase(c,btn){
+  wordCase=c;
+  document.querySelectorAll('.pill-opt').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  update();
+}
+
+function setLayout(l){
+  currentLayout=l;
+  document.getElementById('layoutSide').classList.toggle('active',l==='side');
+  document.getElementById('layoutStack').classList.toggle('active',l==='stack');
+  document.getElementById('previewInner').className=l==='side'?'layout-side':'layout-stack';
+  update();
+}
+
+function setBg(key,color){
+  currentBgKey=key; currentBgColor=color;
+  ['bgBlack','bgWhite','bgGrayLight','bgGrayDark'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById('bg'+key.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(''))?.classList.add('active');
+  document.getElementById('previewCard').style.background=color;
+  // Info strip bg matches
+  document.getElementById('infoStrip').style.background=key==='white'?'#f0f0f0':key==='gray-light'?'#d8d8d8':'#111118';
+  const textColor=key==='white'||key==='gray-light'?'#222':'#eeeef5';
+  document.querySelectorAll('.info-label').forEach(el=>el.style.color=key==='white'||key==='gray-light'?'#666':'');
+  document.querySelectorAll('.info-value').forEach(el=>el.style.color=textColor);
+}
+
+function update(){
+  const wColor=document.getElementById('wordColor').value;
+  const wSize=parseInt(document.getElementById('wordSize').value)||30;
+  const lSize=parseInt(document.getElementById('logoSize').value)||80;
+  const weight=parseInt(document.getElementById('logoWeight').value)||400;
+
+  document.getElementById('wordSizeVal').textContent=wSize+'px';
+  document.getElementById('wordColorHex').textContent=wColor;
+  document.getElementById('logoSizeVal').textContent=lSize+'px';
+  document.getElementById('logoWeightVal').textContent=weight;
+
+  const font=FONTS[selectedFontIdx];
+  const wm=document.getElementById('previewWord');
+  wm.style.fontFamily=font.family;
+  wm.style.fontSize=wSize+'px';
+  wm.style.color=wColor;
+  wm.style.fontWeight=weight;
+  wm.textContent=wordCase==='upper'?'PLANALYTE':'Planalyte';
+
+  // Logo weight simulation
+  const wrap=document.getElementById('logoWrap');
+  const svg=wrap.querySelector('svg');
+  if(svg){
+    svg.style.height=lSize+'px';
+    const lColor=document.getElementById('logoColor').value;
+    const sw=weight<=200?0:weight<=400?0.3:weight<=600?0.8:weight<=800?1.5:2.8;
+    svg.style.opacity=weight<=150?'0.5':weight<=250?'0.72':'1';
+    wrap.querySelectorAll('path,rect,circle,polygon,ellipse').forEach(p=>{
+      p.style.fill=lColor;
+      p.style.stroke=weight>400?lColor:'none';
+      p.style.strokeWidth=sw+'px';
+      p.style.paintOrder='stroke fill';
+    });
+  }
+
+  // Update info strip
+  const lColor=document.getElementById('logoColor').value;
+  document.getElementById('infoLogoHex').innerHTML='<span class="info-dot" style="background:'+lColor+'"></span>'+lColor;
+  document.getElementById('infoWordHex').innerHTML='<span class="info-dot" style="background:'+wColor+'"></span>'+wColor;
+  document.getElementById('infoFont').textContent=font.display;
+  document.getElementById('infoFont').style.fontFamily=font.family;
+}
+
+async function saveImage(){
+  const btn=document.querySelector('.save-btn');
+  btn.textContent='Saving…'; btn.style.opacity='.7';
+  try{
+    const target=document.getElementById('captureWrap');
+    // Temporarily remove border-radius for clean capture
+    const origRadius=target.style.borderRadius;
+    target.style.borderRadius='0';
+    const canvas=await html2canvas(target,{
+      backgroundColor:null,
+      scale:3,
+      useCORS:true,
+      allowTaint:true,
+      logging:false
+    });
+    target.style.borderRadius=origRadius;
+    const link=document.createElement('a');
+    link.download='planalyte-brand.png';
+    link.href=canvas.toDataURL('image/png');
+    link.click();
+    toast('Saved as planalyte-brand.png');
+  }catch(e){
+    toast('Save failed — try again');
+    console.error(e);
+  }
+  btn.innerHTML='<svg viewBox="0 0 15 15" fill="none" style="width:15px;height:15px"><path d="M7.5 10.5L3 6h3V1h3v5h3L7.5 10.5Z" fill="currentColor"/><path d="M1 12h13v2H1v-2Z" fill="currentColor"/></svg>Save as image';
+  btn.style.opacity='1';
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+window.addEventListener('load',init);
+</script>
+</body>
+</html>
